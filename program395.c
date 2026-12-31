@@ -1,0 +1,60 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<stdbool.h>
+
+bool CheckPalindrom(int Arr[], int iLength)
+{
+    int iStart = 0, iEnd = 0;
+    bool bFlag = false;
+
+    iStart = 0, iEnd = iLength - 1;
+    bFlag = true;
+    
+    while(iStart < iEnd)
+    {
+        if(Arr[iStart] != Arr[iEnd] )
+        {
+            bFlag = true;
+            break;
+        }
+        iStart++;
+        iEnd--;
+    }
+    return bFlag;
+}
+
+int main()
+{
+    int *ptr = NULL;
+    int iSize = 0, iCnt = 0,iRet = 0;
+    
+
+    printf("number of elemnets : \n");
+    scanf("%d",&iSize);
+
+    ptr = (int*)malloc(iSize * sizeof(int));
+    if(NULL == ptr)                                                              
+    {
+        printf("Error : unable to allocate the memory\n");
+        return EXIT_FAILURE;
+    }
+
+    printf("Enter the elements : \n");
+    for(iCnt = 0; iCnt < iSize; iCnt++)
+    {
+        scanf("%d",&ptr[iCnt]);
+    }
+    
+    if(CheckPalindrom(ptr, iSize))
+    {
+        printf("Array is Palindrome");
+    }
+    else
+    {
+        printf("Array is not Palindrome");
+    }
+
+    free(ptr);
+    
+    return EXIT_SUCCESS;
+}
